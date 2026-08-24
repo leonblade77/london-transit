@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>London Transit Command</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">LONDON</div>
+      <h1>Transit Command</h1>
+    </div>
+    <div class="live"><span></span> LIVE <small id="updated">connecting…</small></div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <section class="planner">
+        <div class="section-title">Journey planner</div>
+        <label>START</label>
+        <div class="input-row"><input id="start" placeholder="e.g. Wimbledon"/><button class="loc" onclick="useLocation('start')">⌖</button></div>
+
+        <div id="via-list"></div>
+        <button class="ghost" onclick="addVia()">+ Add journey point</button>
+
+        <label>END</label>
+        <div class="input-row"><input id="end" placeholder="e.g. London Bridge"/></div>
+
+        <div class="modes">
+          <label>TRAVEL BY</label>
+          <div class="chips">
+            <button data-mode="tube" class="chip on">Underground</button>
+            <button data-mode="bus" class="chip on">Bus</button>
+            <button data-mode="tram" class="chip on">Tram</button>
+            <button data-mode="overground" class="chip on">Overground</button>
+            <button data-mode="elizabeth-line" class="chip on">Elizabeth</button>
+            <button data-mode="dlr" class="chip on">DLR</button>
+            <button data-mode="national-rail" class="chip on">Rail</button>
+            <button data-mode="walking" class="chip on">Walk</button>
+          </div>
+        </div>
+
+        <div class="two">
+          <select id="preference">
+            <option value="least-time">Fastest</option>
+            <option value="least-interchange">Fewest changes</option>
+            <option value="least-walking">Least walking</option>
+          </select>
+          <button class="primary" onclick="plan()">PLAN JOURNEY</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">Live network</div>
+        <div id="status-list" class="status-list"></div>
+      </section>
+
+      <section>
+        <div class="section-title">Journey options</div>
+        <div id="results" class="results"><div class="empty">Enter a start and end point to begin.</div></div>
+      </section>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div class="map-controls">
+        <button onclick="loadNetwork('tube')">Tube</button>
+        <button onclick="loadNetwork('bus')">Bus</button>
+        <button onclick="loadNetwork('tram')">Tram</button>
+        <button onclick="loadNetwork('overground')">Overground</button>
+        <button onclick="loadNetwork('elizabeth-line')">Elizabeth</button>
+        <button onclick="loadNetwork('dlr')">DLR</button>
+        <button onclick="clearNetwork()">Clear routes</button>
+      </div>
+      <div class="legend">
+        <b>Map</b>
+        <span>● Start</span><span>● Via</span><span>● End</span>
+        <span>━━ Journey</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
